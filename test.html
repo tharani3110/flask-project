@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Profile Input</h2>
+
+<input id="name" placeholder="Name"><br><br>
+<input id="age" placeholder="Age"><br><br>
+<input id="exp" placeholder="Experience"><br><br>
+<input id="qual" placeholder="Qualification"><br><br>
+<input id="skills" placeholder="Skills (comma separated)"><br><br>
+
+<button onclick="send()">Submit</button>
+
+<script>
+function send() {
+  fetch("http://127.0.0.1:5000/profile", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      name: document.getElementById("name").value,
+      age: parseInt(document.getElementById("age").value),
+      experience: parseInt(document.getElementById("exp").value),
+      qualification: document.getElementById("qual").value,
+      expertise: document.getElementById("skills").value.split(",")
+    })
+  })
+  .then(res => res.blob())
+  .then(blob => {
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "profile.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+}
+</script>
+
+</body>
+</html>
